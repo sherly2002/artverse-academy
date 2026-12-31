@@ -484,7 +484,7 @@ AV.pages.categories = async function (el, params = {}) {
     document.getElementById("courses-grid").innerHTML = list.map((c) => `
       <div class="card card-hover flex-col justify-between" onclick="AV.navigate('/course/${AV.esc(c.slug)}')">
         <div>
-          <div class="plate-frame mb-2"><img src="/plates/${AV.esc(c.plate_key)}.svg" alt="${AV.esc(c.title)}"/></div>
+          <div class="plate-frame mb-2"><img src="/plates/${AV.esc(c.plate_key)}.svg?v=3" alt="${AV.esc(c.title)}"/></div>
           <div class="flex justify-between items-center gap-1">
             <span class="badge">${AV.esc(c.category_name)}</span>
             ${c.enrolled ? `<span class="badge badge-ok">Enrolled</span>` : ""}
