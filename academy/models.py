@@ -567,6 +567,7 @@ class LessonStep(models.Model):
     task_type = models.CharField(max_length=20, choices=TASK_TYPES, default="mixed")
     expected_keywords = models.JSONField(default=list, blank=True)
     min_answer_chars = models.PositiveIntegerField(default=25)
+    master_guide = models.JSONField(default=dict, blank=True)
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
 

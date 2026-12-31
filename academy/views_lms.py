@@ -68,6 +68,7 @@ def _serialize_step(st, lock_info):
         "task_type": st.task_type,
         "expected_keywords": st.expected_keywords or [],
         "min_answer_chars": st.min_answer_chars,
+        "master_guide": st.master_guide or {},
         "status": lock_info.get("status", "pending"),
         "unlocked": lock_info.get("unlocked", False),
         "latest_submission": _serialize_submission(latest) if latest else None,

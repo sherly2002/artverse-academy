@@ -1,5 +1,6 @@
 from django.core.management.base import BaseCommand
 from academy import models
+from academy.master_curriculum import build_master_guide
 
 
 # Real Tamil art tutorial channel suggestions discovered via web search (no unverified video IDs!)
@@ -286,11 +287,19 @@ class Command(BaseCommand):
                 l.save()
                 l_updated += 1
 
-            # Idempotently populate 5 interactive LessonSteps, OR refresh copy non-destructively!
+            # Idempotently populate 5 interactive LessonSteps, OR refresh copy + master_guide non-destructively!
+            lvl_num = lesson_lvl_num = l.module.level.level_number if (l.module_id and l.module.level_id) else 1
             if l.steps.count() == 0:
                 step_defs = _build_steps_for_lesson(l)
                 models.LessonStep.objects.bulk_create([
-                    models.LessonStep(lesson=l, **sd) for sd in step_defs
+                    models.LessonStep(
+                        lesson=l,
+                        master_guide=build_master_guide(
+                            l.course.title, l.title, sd.get("plate_key", l.reference_plate_key),
+                            lvl_num, sd["step_order"], l.materials_required or [],
+                        ),
+                        **sd,
+                    ) for sd in step_defs
                 ])
                 steps_created += len(step_defs)
             elif options.get("refresh_copy"):
@@ -301,6 +310,10 @@ class Command(BaseCommand):
                     if ex:
                         for k, v in sd.items():
                             setattr(ex, k, v)
+                        ex.master_guide = build_master_guide(
+                            l.course.title, l.title, sd.get("plate_key", l.reference_plate_key),
+                            lvl_num, sd["step_order"], l.materials_required or [],
+                        )
                         ex.save()
                         steps_created += 1
 

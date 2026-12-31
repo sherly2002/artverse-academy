@@ -244,6 +244,91 @@ AV.pages.lesson = async function (el, lessonId, initialStepIdx = null) {
     if (firstPending >= 0) activeIdx = firstPending;
   }
 
+  const renderMasterclassPanel = (mg) => {
+    if (!mg || !mg.technical_theory) return "";
+    return `
+      <div class="masterclass-panel mb-3" id="masterclass-panel">
+        <div class="masterclass-header">
+          <div>
+            <div class="tiny" style="letter-spacing:0.18em;text-transform:uppercase;opacity:0.7;">Conservatory Deep Masterclass · Level ${mg.level_number || 1}/7</div>
+            <h3 style="color:inherit;margin-top:3px;">${AV.esc(mg.discipline || "Advanced Technical Study")}</h3>
+          </div>
+          <span class="badge" style="background:rgba(255,255,255,0.16);color:#fff;">${AV.esc(mg.step_emphasis || "Deep Dive")}</span>
+        </div>
+        <div class="masterclass-tabs" id="mc-tabs">
+          <button class="pill active" data-mc="theory">🔬 Deep Theory &amp; Science</button>
+          <button class="pill" data-mc="specs">📐 Exact Specs &amp; Ratios</button>
+          <button class="pill" data-mc="workflow">🛠️ 7-Pass Pro Workflow</button>
+          <button class="pill" data-mc="diagnostics">🩺 Problem → Pro Fix</button>
+          <button class="pill" data-mc="drills">🏋️ Mastery Drills &amp; Rubric</button>
+        </div>
+        <div class="masterclass-body">
+          <div class="mc-pane" data-mc-pane="theory">
+            <p style="white-space:pre-line;line-height:1.72;">${AV.esc(mg.technical_theory)}</p>
+            ${(mg.formulas || []).length ? `
+              <div class="mt-3">
+                <div class="eyebrow mb-1">Core Technical Laws &amp; Formulas</div>
+                <ul class="small flex-col gap-1" style="margin:0;padding-left:18px;">
+                  ${mg.formulas.map((f) => `<li><strong>${AV.esc(f)}</strong></li>`).join("")}
+                </ul>
+              </div>` : ""}
+          </div>
+          <div class="mc-pane" data-mc-pane="specs" style="display:none;">
+            <div class="table-wrap">
+              <table class="table">
+                <thead><tr><th style="width:220px;">Parameter</th><th>Professional Studio Specification</th></tr></thead>
+                <tbody>
+                  ${(mg.specs || []).map((sp) => `<tr><td><strong>${AV.esc(sp.name)}</strong></td><td>${AV.esc(sp.value)}</td></tr>`).join("")}
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div class="mc-pane" data-mc-pane="workflow" style="display:none;">
+            <div class="flex-col gap-2">
+              ${(mg.pro_workflow || []).map((pw, idx) => `
+                <div class="step-item" style="padding:10px 0;">
+                  <div class="step-num">${idx + 1}</div>
+                  <div><strong>${AV.esc(pw.phase)}</strong><div class="small muted mt-1">${AV.esc(pw.detail)}</div></div>
+                </div>`).join("")}
+            </div>
+          </div>
+          <div class="mc-pane" data-mc-pane="diagnostics" style="display:none;">
+            <div class="table-wrap">
+              <table class="table">
+                <thead><tr><th>Symptom / Mistake</th><th>Root Technical Cause</th><th>Exact Pro Fix</th></tr></thead>
+                <tbody>
+                  ${(mg.diagnostics || []).map((d) => `
+                    <tr>
+                      <td style="color:var(--danger);font-weight:600;">${AV.esc(d.problem)}</td>
+                      <td class="small muted">${AV.esc(d.cause)}</td>
+                      <td class="small" style="color:var(--ok);"><strong>${AV.esc(d.fix)}</strong></td>
+                    </tr>`).join("")}
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div class="mc-pane" data-mc-pane="drills" style="display:none;">
+            <div class="eyebrow mb-2">Progressive Mastery Benchmarks</div>
+            <div class="grid grid-3 mb-3">
+              ${(mg.drills || []).map((dr) => `
+                <div class="lms-callout">
+                  <span class="badge badge-solid">${AV.esc(dr.tier)}</span>
+                  <div class="small mt-2">${AV.esc(dr.task)}</div>
+                </div>`).join("")}
+            </div>
+            <div class="eyebrow mb-2">Studio Evaluation Rubric (100%)</div>
+            <div class="flex-col gap-2">
+              ${(mg.rubric || []).map((r) => `
+                <div>
+                  <div class="flex justify-between small"><span>${AV.esc(r.criterion)}</span><strong>${r.weight}%</strong></div>
+                  <div class="progress-track mt-1"><div class="progress-fill" style="width:${r.weight * 2.5}%"></div></div>
+                </div>`).join("")}
+            </div>
+          </div>
+        </div>
+      </div>`;
+  };
+
   const renderEvaluationBox = (sub) => {
     if (!sub) return "";
     const fb = sub.ai_feedback || {};
@@ -424,6 +509,9 @@ AV.pages.lesson = async function (el, lessonId, initialStepIdx = null) {
                   <div class="small"><strong>${AV.esc(st.next_action)}</strong></div>
                 </div>` : ""}
 
+              <!-- DEEP ADVANCED MASTERCLASS PANEL (Conservatory Science, Specs, 7-Pass Workflow, Diagnostics & Rubric!) -->
+              ${renderMasterclassPanel(st.master_guide)}
+
               <!-- Action Area: Complete Reading Step OR Practical Assignment Submission -->
               ${st.requires_task ? `
                 <div class="card" style="background:var(--bg-subtle);border-color:var(--border-strong);">
@@ -516,6 +604,20 @@ AV.pages.lesson = async function (el, lessonId, initialStepIdx = null) {
         lessonTitle: l.title,
         stepTitle: st.title,
         narrationText: `${st.title}. ${st.explanation_ta} ${st.next_action || ""}`,
+      });
+    }
+
+    // Bind Deep Masterclass Tabs
+    const mcTabs = document.getElementById("mc-tabs");
+    if (mcTabs) {
+      mcTabs.querySelectorAll(".pill").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const target = btn.dataset.mc;
+          mcTabs.querySelectorAll(".pill").forEach((b) => b.classList.toggle("active", b === btn));
+          document.querySelectorAll(".mc-pane").forEach((pane) => {
+            pane.style.display = pane.dataset.mcPane === target ? "block" : "none";
+          });
+        });
       });
     }
 
