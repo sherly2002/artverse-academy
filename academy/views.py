@@ -12,6 +12,7 @@ from django.db.models import Count, Q, Sum
 from django.http import HttpResponse, JsonResponse
 from django.shortcuts import get_object_or_404, render
 from django.utils import timezone
+from django.middleware.csrf import get_token
 from django.views.decorators.csrf import ensure_csrf_cookie
 from django.views.decorators.http import require_http_methods
 
@@ -220,9 +221,10 @@ def api_public_stats(request):
 @ensure_csrf_cookie
 @require_http_methods(["GET"])
 def api_auth_me(request):
+    token = get_token(request)
     if not request.user.is_authenticated:
-        return JsonResponse({"authenticated": False, "user": None})
-    return JsonResponse({"authenticated": True, "user": _serialize_user(request.user)})
+        return JsonResponse({"authenticated": False, "user": None, "csrf_token": token})
+    return JsonResponse({"authenticated": True, "user": _serialize_user(request.user), "csrf_token": token})
 
 
 @require_http_methods(["POST"])

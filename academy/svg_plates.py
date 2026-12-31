@@ -5,7 +5,13 @@ course card, material guide, and art history entry has crisp, fast,
 zero-dependency visual instruction graphics in a classic B&W atelier aesthetic.
 """
 
+import html
+
+
 def _wrap(title: str, subtitle: str, body: str, width: int = 800, height: int = 520, badge: str = "PLATE") -> str:
+    safe_title = html.escape(title)
+    safe_subtitle = html.escape(subtitle)
+    safe_badge = html.escape(badge)
     return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" width="{width}" height="{height}">
   <defs>
     <pattern id="paperGrain" width="16" height="16" patternUnits="userSpaceOnUse">
@@ -48,13 +54,13 @@ def _wrap(title: str, subtitle: str, body: str, width: int = 800, height: int = 
   <rect width="{width}" height="{height}" fill="url(#paperGrain)"/>
   <rect x="18" y="18" width="{width-36}" height="{height-36}" fill="none" stroke="#181818" stroke-width="1.2"/>
   <rect x="24" y="24" width="{width-48}" height="{height-48}" fill="none" stroke="#a3a3a3" stroke-width="0.6"/>
-  <text x="44" y="54" font-family="Georgia, 'Times New Roman', serif" font-size="11" letter-spacing="3.5" fill="#737373">{badge}</text>
-  <text x="44" y="80" font-family="Georgia, 'Times New Roman', serif" font-size="24" font-weight="bold" fill="#141414">{title}</text>
+  <text x="44" y="54" font-family="Georgia, 'Times New Roman', serif" font-size="11" letter-spacing="3.5" fill="#737373">{safe_badge}</text>
+  <text x="44" y="80" font-family="Georgia, 'Times New Roman', serif" font-size="24" font-weight="bold" fill="#141414">{safe_title}</text>
   <text x="{width-44}" y="54" text-anchor="end" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10" letter-spacing="2" fill="#737373">ARTVERSE ACADEMY</text>
   <line x1="44" y1="94" x2="{width-44}" y2="94" stroke="#181818" stroke-width="0.8"/>
   {body}
   <line x1="44" y1="{height-54}" x2="{width-44}" y2="{height-54}" stroke="#d4d4d4" stroke-width="0.8"/>
-  <text x="44" y="{height-36}" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" fill="#525252">{subtitle}</text>
+  <text x="44" y="{height-36}" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" fill="#525252">{safe_subtitle}</text>
 </svg>'''
 
 

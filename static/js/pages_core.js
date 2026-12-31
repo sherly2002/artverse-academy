@@ -130,12 +130,15 @@ AV.pages.login = function (el) {
   document.getElementById("login-form").addEventListener("submit", async (e) => {
     e.preventDefault();
     const errEl = document.getElementById("login-err");
+    const submitBtn = document.getElementById("login-submit");
     errEl.style.display = "none";
+    submitBtn.disabled = true;
+    submitBtn.textContent = "Signing In…";
     const fd = new FormData(e.target);
     try {
       const res = await AV.api("/api/auth/login/", {
         method: "POST",
-        body: { username: fd.get("username"), password: fd.get("password") },
+        body: { username: String(fd.get("username") || "").trim(), password: fd.get("password") },
       });
       AV.state.user = res.user;
       AV.applyTheme(res.user.theme || AV.state.theme);
@@ -144,6 +147,9 @@ AV.pages.login = function (el) {
     } catch (err) {
       errEl.textContent = err.message;
       errEl.style.display = "block";
+    } finally {
+      submitBtn.disabled = false;
+      submitBtn.textContent = "Sign In";
     }
   });
 };

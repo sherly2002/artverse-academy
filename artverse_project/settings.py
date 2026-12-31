@@ -16,6 +16,8 @@ SECRET_KEY = os.environ.get(
 
 DEBUG = os.environ.get("ARTVERSE_DEBUG", "1") == "1"
 
+SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
+USE_X_FORWARDED_HOST = True
 ALLOWED_HOSTS = os.environ.get("ARTVERSE_ALLOWED_HOSTS", "127.0.0.1,localhost,*").split(",")
 
 CSRF_TRUSTED_ORIGINS = [

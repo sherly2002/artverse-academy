@@ -32,7 +32,17 @@ AV.api = async function (path, opts = {}) {
   const method = (opts.method || "GET").toUpperCase();
   const headers = Object.assign({}, opts.headers || {});
   if (method !== "GET" && method !== "HEAD") {
-    const csrftoken = AV.getCookie("csrftoken");
+    let csrftoken = AV.getCookie("csrftoken") || AV.state.csrfToken || "";
+    if (!csrftoken) {
+      try {
+        const me = await fetch("/api/auth/me/", { credentials: "same-origin" });
+        const md = await me.json();
+        if (md.csrf_token) {
+          AV.state.csrfToken = md.csrf_token;
+          csrftoken = md.csrf_token;
+        }
+      } catch (_) {}
+    }
     if (csrftoken) headers["X-CSRFToken"] = csrftoken;
   }
   let body = opts.body;
@@ -51,12 +61,13 @@ AV.api = async function (path, opts = {}) {
   if (ct.includes("application/json")) {
     try {
       data = await resp.json();
+      if (data.csrf_token) AV.state.csrfToken = data.csrf_token;
     } catch (_) {
       data = {};
     }
   }
   if (!resp.ok) {
-    const err = new Error(data.error || `Request failed (${resp.status})`);
+    const err = new Error(data.error || `Request failed (${resp.status}). Please refresh and try again.`);
     err.status = resp.status;
     err.data = data;
     throw err;
