@@ -30,7 +30,7 @@ def spa_entry(request):
 def serve_svg_plate(request, plate_key):
     svg = render_plate(plate_key)
     resp = HttpResponse(svg, content_type="image/svg+xml; charset=utf-8")
-    resp["Cache-Control"] = "public, max-age=3600"
+    resp["Cache-Control"] = "public, max-age=300, must-revalidate"
     return resp
 
 

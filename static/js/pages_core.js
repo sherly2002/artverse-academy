@@ -106,11 +106,11 @@ AV.pages.login = function (el) {
           <div class="brand-text"><strong>ARTVERSE</strong><span style="color:#9e9b95;">The Ultimate Art Academy</span></div>
         </div>
         <div>
-          <div class="plate-frame" style="margin-bottom:24px;border-color:#333;"><img src="/plates/shading_sphere.svg" alt="Academy plate"/></div>
+          <div class="plate-frame" style="margin-bottom:24px;border-color:#333;"><img src="/plates/shading_sphere.svg?v=2" alt="Academy plate"/></div>
           <h2 style="color:#f4f2ec;font-size:28px;">Discipline turns observation into mastery.</h2>
           <p style="color:#a8a59e;margin-top:10px;">Every percentage, streak, and assessment inside your studio is calculated strictly from your real completed work.</p>
         </div>
-        <div class="tiny" style="color:#777;">Admin demo login: <code>admin</code> / <code>artverse-admin</code></div>
+        <div class="tiny" style="color:#777;">Structured from Level 1 Absolute Beginner to Professional Mastery.</div>
       </div>
       <div class="auth-form-panel">
         <div class="auth-box">
