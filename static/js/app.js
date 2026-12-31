@@ -135,6 +135,9 @@ AV.navigate = async function (path, push = true) {
     AV.state.activeStudioCleanup();
     AV.state.activeStudioCleanup = null;
   }
+  if (AV.motion && typeof AV.motion.stop === "function") {
+    AV.motion.stop();
+  }
   const route = matchRoute(path);
   if (route.auth && !AV.state.user) {
     AV.toast("Please sign in to access this studio page.");

@@ -88,72 +88,84 @@ def _build_steps_for_lesson(lesson):
     return [
         {
             "step_order": 1,
-            "title": "அறிமுகம் & தேவையான பொருட்கள் (Introduction & Materials)",
+            "title": "பொருட்களை எடுத்துக்கோங்க! (Get Ready!)",
             "explanation_ta": (
-                f"இந்தப் பாடத்தில் நாம் '{title}' பற்றி படிப்படியாகக் கற்றுக்கொள்ளப் போகிறோம். "
-                f"முதலில் மேலே உள்ள தமிழ் YouTube வழிகாட்டி வீடியோவைக் கவனமாகப் பாருங்கள். "
-                f"பின்பு கீழே பட்டியலிடப்பட்டுள்ள பொருட்களை உங்கள் மேசையில் தயாராக வைத்துக்கொள்ளுங்கள்.\n\n"
-                f"முக்கியக் குறிக்கோள்: {objs[0]}"
+                f"ஹாய் நண்பா! 😊 இன்னைக்கு நாம '{title}' ரொம்ப ரொம்ப ஈஸியா வரையப் போறோம்!\n\n"
+                "பயப்படவே வேண்டாம் — ஒரு குட்டி பாப்பா கத்துக்கிற மாதிரி மெதுவா, ஜாலியா கத்துக்கலாம்!\n\n"
+                "✨ முதல்ல மேல இருக்கிற Motion Video-வ Play பண்ணிப் பாருங்க.\n"
+                f"✨ அப்புறம் உங்கள் பக்கத்துல {materials[0]} எடுத்து வச்சுக்கோங்க!"
             ),
-            "english_terms": [{"term": m, "note": "Required tool/material"} for m in materials[:5]],
+            "english_terms": [{"term": m, "note": "எடுத்து வச்சுக்க வேண்டிய பொருள்"} for m in materials[:4]],
             "plate_key": lesson.reference_plate_key or "graphite_basics",
-            "practical_example": f"பயிற்சியைத் தொடங்கும் முன் ஒரு சிறிய scrap paper-ல் {materials[0]} அழுத்தத்தை (pressure) 30 விநாடி சோதித்துப் பாருங்கள்.",
+            "practical_example": f"குட்டி விளையாட்டு 🎮: சும்மா ஒரு waste paper-ல {materials[0]} வச்சு 5 கோடு போட்டு விளையாடிப் பாருங்க!",
             "key_points": [
-                f"தேவையான பொருட்கள்: {', '.join(materials[:5])}.",
-                "நல்ல வெளிச்சம் (daylight or soft desk lamp) இருக்கும் இடத்தில் உட்காருங்கள்.",
-                "முழுப் படத்தையும் அவசரமாக முடிக்காமல் ஒரு படி ஒரு படியாகப் பயிற்சி செய்யுங்கள்.",
+                f"உங்க கிட்ட {materials[0]} இருந்தா போதும் — இப்பவே தொடங்கலாம்!",
+                "நல்ல வெளிச்சம் இருக்கிற இடத்துல ஜாலியா உட்காருங்க.",
+                "அவசரமே இல்லை! ஒரு சின்ன ஸ்டெப் முடிச்சா போதும்! 🎉",
             ],
             "common_mistakes": [
-                "சரியான காகிதம் அல்லது பென்சில் இல்லாமல் பயிற்சியைத் தொடங்குவது.",
-                "தமிழ் வீடியோவைப் பார்க்காமல் நேரடியாகக் கடினமான detail-க்குத் தாவுவது.",
+                "வேண்டாம்: அவசரமா முழு படத்தையும் உடனே வரைய try பண்றது.",
+                "வேண்டாம்: 'எனக்கு வரல'ன்னு பயப்படுறது — எல்லாரும் இப்படியேதான் ஆரம்பிப்பாங்க! 😊",
             ],
-            "next_action": "பொருட்கள் தயாரானதும் கீழே 'Mark Step Complete & Unlock Next' பொத்தானை அழுத்தி Step 2-க்குச் செல்லுங்கள்.",
+            "next_action": "பொருட்கள் ரெடியா? சூப்பர்! கீழே நீல/கருப்பு Button-ஐ அழுத்தி Step 2-க்குப் போங்க! 👉",
             "requires_task": False,
         },
         {
             "step_order": 2,
-            "title": "அடிப்படைக் கோட்பாடு & நுட்பம் (Core Concept & Technique)",
+            "title": "மந்திர ரகசியம் என்ன? (Simple Secret!)",
             "explanation_ta": (
-                f"'{title}' பாடத்தின் மையக் கோட்பாடு இதுதான்: முதலில் பெரிய வடிவங்கள் (big shapes), "
-                "அளவுகள் (proportions), மற்றும் ஒளி-நிழல் பிரிவு (light and shadow family) ஆகியவற்றை உறுதி செய்த பின்புதான் "
-                "சிறிய நுணுக்கங்களை (details) சேர்க்க வேண்டும்.\n\n"
-                f"தொழில்நுட்ப விளக்கம்: {lesson.technique_explanation}"
+                f"இப்போ '{title}'-ஓட சின்ன மந்திர ரகசியத்தைப் பார்ப்போமா? ✨\n\n"
+                "1️⃣ மேல இருக்கிற Motion Video-வ மெதுவா (0.5× Speed!) வச்சுப் பாருங்க.\n"
+                "2️⃣ முதல்ல **பெரிய வடிவம்** (Circle / Box / Line) மட்டும் மெல்லிசா போடுங்க!\n"
+                "3️⃣ அப்புறம் **ஒளி** (Light) எங்க வருது, **நிழல்** (Shadow) எங்க இருக்குன்னு பாருங்க!\n"
+                "4️⃣ கடைசியிலதான் சின்ன **Detail** சேர்க்கணும் — அவ்வளவுதான்! ரொம்ப ஈஸி!"
             ),
-            "english_terms": [{"term": t, "note": "Key technical term"} for t in terms_list],
+            "english_terms": [{"term": t, "note": "சின்ன English பெயர்"} for t in terms_list[:4]],
             "plate_key": lesson.demo_plate_key or lesson.reference_plate_key or "shading_sphere",
             "practical_example": (
-                f"உதாரணம்: {title} வரையும்போது, உங்கள் கண்களைச் சிறிது சுருக்கி (squint) பாருங்கள். "
-                "அப்போது சிறிய கோடுகள் மறைந்து, எது வெளிச்சமான பகுதி (light mass), எது நிழலான பகுதி (shadow mass) என்பது தெளிவாகத் தெரியும்."
+                "கண் மூடித் திறக்கிற மந்திரம் 👀: உங்க கண்ணைக் கொஞ்சம் சின்னதா சுருக்கி (squint) பாருங்க — "
+                "எது வெள்ளை (Light), எது கருப்பு (Shadow)னு உடனே பளிச்சுன்னு தெரியும்!"
             ),
-            "key_points": tips[:3],
-            "common_mistakes": mistakes[:2],
-            "next_action": "கோட்பாட்டைப் புரிந்துகொண்ட பிறகு Step 3-ல் உள்ள நடைமுறைப் பயிற்சியை (practical task) செய்யத் தயாராகுங்கள்.",
+            "key_points": [
+                "முதல்ல மெதுவா (Light touch) — பென்சிலை அழுத்தாதீங்க!",
+                "பெரிய வடிவம் சரியா வந்தாலே உங்க படம் அழகா இருக்கும்! 🌟",
+                "கீழே இருக்கிற Tips-ஐ ஒரு தடவை 🔊 Listen பண்ணிக் கேளுங்க!",
+            ],
+            "common_mistakes": [
+                "தவறு: ஆரம்பத்திலேயே ரொம்ப அழுத்தி கருப்பா வரையறது (erase பண்ண கஷ்டமா இருக்கும்).",
+                "தவறு: பெரிய வடிவத்தை விட்டுட்டு சின்ன கண்ணு/வாய் detail-க்குத் தாவறது.",
+            ],
+            "next_action": "புரிஞ்சிடுச்சா? 🎉 இனி Step 3-ல நம்ம ரெண்டு பேரும் சேர்ந்து வரைவோம்!",
             "requires_task": False,
         },
         {
             "step_order": 3,
-            "title": "படிப்படியான செயல்முறைப் பயிற்சி (Guided Practice Task)",
+            "title": "என் கூட சேர்ந்து வரைங்க! (Draw With Me!)",
             "explanation_ta": (
-                f"இப்போது உங்கள் கையால் '{title}' பயிற்சியைச் செய்து பாருங்கள். கீழே உள்ள படிகளை வரிசையாகப் பின்பற்றுங்கள்:\n"
-                f"{practice_lines}\n\n"
-                f"பயிற்சித் திட்டம்: {exercises[0]}"
+                f"ரெடியா? 🎨 மேல ஓடுற Motion Video-வ பார்த்துகிட்டே நீங்களும் பேப்பர்ல மெதுவா வரைங்க!\n\n"
+                "3 சின்ன ஸ்டெப்ஸ் மட்டும்:\n"
+                "• 🟢 **முதல் நிமிஷம்:** மெல்லிசா வெளி வடிவத்தைப் (Light Shape) போடுங்க.\n"
+                "• 🟡 **ரெண்டாவது நிமிஷம்:** நிழல் (Shadow) வர்ற இடத்தை லேசா கோடு போட்டுக் காட்டுங்க.\n"
+                "• 🔵 **மூணாவது நிமிஷம்:** கொஞ்சம் அழகா tidy பண்ணி, ஒரு போட்டோ எடுங்க!"
             ),
-            "english_terms": [{"term": "Block-in", "note": "ஆரம்ப மெல்லிய அமைப்பு"}, {"term": "Value Grouping", "note": "ஒளி-நிழல் பிரிவு"}, {"term": "Observation", "note": "கூர்மையான கவனிப்பு"}],
+            "english_terms": [{"term": "Light Shape", "note": "மெல்லிய முதல் வடிவம்"}, {"term": "Shadow", "note": "நிழல் பகுதி"}, {"term": "Practice", "note": "ஜாலியான பயிற்சி"}],
             "plate_key": lesson.demo_plate_key or "shading_sphere",
-            "practical_example": "முதல் 5 நிமிடத்திற்கு மெல்லிய கோடுகளில் (light strokes) மட்டுமே அமைப்பைப் போட்டுக்கொள்ளுங்கள். தவறு இருந்தால் எளிதாகத் திருத்த முடியும்.",
+            "practical_example": "தவறு ஆனா கவலையே படாதீங்க! ❤️ ரப்பர் (Eraser) நம்ம பெஸ்ட் ஃப்ரெண்ட் — அழிச்சிட்டு மீண்டும் ஜாலியா வரைங்க!",
             "key_points": [
-                "ஒவ்வொரு கோட்டையும் தோள்பட்டையிலிருந்து (shoulder) தன்னம்பிக்கையோடு இழுங்கள்.",
-                "முக்கிய அளவுகளைப் (proportions) புள்ளிகளாகக் குறித்துக்கொள்ளுங்கள்.",
-                "பயிற்சி முடிந்ததும் ஒரு தெளிவான போட்டோ அல்லது Practice Studio screenshot எடுத்துச் சமர்ப்பிக்கவும்.",
+                "Motion Video-வ Pause பண்ணி, ஒவ்வொரு கோட்டையும் மெதுவா copy பண்ணுங்க.",
+                "அழகா வரணும்னு அவசரம் இல்லை — try பண்றதே பெரிய வெற்றி! 🏆",
+                "வரைஞ்சதைப் போட்டோ எடுத்துக் கீழே upload பண்ணி 2 வரி எழுதுங்க.",
             ],
-            "common_mistakes": mistakes[:3],
-            "next_action": "கீழே உள்ள Submission பெட்டியில் நீங்கள் கற்றுக்கொண்டதை 2–4 வரிகளில் எழுதி (படமும்/screenshot-ம் இணைக்கலாம்) Submit செய்யுங்கள். AI மதிப்பீடு தேர்ச்சி பெற்றதும் Step 4 திறக்கும்.",
+            "common_mistakes": [
+                "தவறு: தப்பு வந்ததும் பேப்பரைக் கிழிக்கிறது — வேண்டவே வேண்டாம்!",
+                "தவறு: மூச்சைப் பிடிச்சுக்கிட்டு இறுக்கமா பென்சிலைப் பிடிக்கிறது — ஃப்ரீயா பிடிங்க!",
+            ],
+            "next_action": "நீங்க என்ன வரைஞ்சீங்கன்னு கீழே 2–3 சின்ன வரியில் எழுதி (போட்டோவும் சேர்க்கலாம்!) Submit பண்ணுங்க! ⭐",
             "requires_task": True,
-            "task_title": f"பயிற்சி 1: {title} — Practice Log & Sketch",
+            "task_title": f"குட்டிப் பயிற்சி: {title}",
             "task_prompt": (
-                f"1) '{title}' பாடத்தில் நீங்கள் பயிற்சி செய்த செயல்முறையைத் தமிழ் அல்லது ஆங்கிலத்தில் 2–4 வரிகளில் விளக்குங்கள் "
-                f"(கட்டாயமாகத் தொட்டுப் பேச வேண்டிய கருத்துகள்: {', '.join(terms_list[:3])}). "
-                "2) விருப்பம்/பரிந்துரை: உங்கள் பயிற்சிப் படத்தின் photo/screenshot அல்லது PDF குறிப்பைப் பதிவேற்றுங்கள்."
+                f"ரொம்ப ஈஸி! கீழே 2–3 சின்ன வரியில் சொல்லுங்க: '{title}' வரைஞ்சப்போ எந்த shape / line / light & shadow உங்களுக்குப் பிடிச்சது? "
+                "(வேணும்னா உங்க drawing photo/screenshot-யும் upload பண்ணுங்க!)"
             ),
             "task_type": "mixed",
             "expected_keywords": keywords_core,
@@ -161,42 +173,57 @@ def _build_steps_for_lesson(lesson):
         },
         {
             "step_order": 4,
-            "title": "தவறுகளைக் கண்டறிந்து திருத்துதல் (Common Mistakes & Corrections)",
+            "title": "தப்பு vs சரி விளையாட்டு! (Oops vs Yay!)",
             "explanation_ta": (
-                "ஒரு சிறந்த கலைஞர் தன் தவறுகளைத் தானே கவனித்துத் திருத்திக்கொள்வார். "
-                f"'{title}' பயிற்சியில் பல மாணவர்கள் செய்யும் பொதுவான தவறுகளையும், அவற்றைச் சரிசெய்யும் எளிய வழிகளையும் கீழே ஒப்பிட்டுப் பாருங்கள்.\n\n"
-                "உங்கள் படத்தைக் கண்ணாடியில் (mirror flip) அல்லது 2 மீட்டர் தூரத்தில் வைத்துப் பாருங்கள் — கோணப் பிழைகள் உடனே தெரியும்!"
+                "மேல இருக்கிற Motion Video-வ பாருங்க! 👀\n\n"
+                "❌ **இடது பக்கம் (Wrong):** ரொம்ப அழுத்தி, ஆடிக்கிட்டே, நிழல் இல்லாம வரைஞ்சிருக்கு.\n"
+                "✅ **வலது பக்கம் (Right):** மெதுவா, வட்டமா, அழகான நிழலோட இருக்கு!\n\n"
+                "உங்க படத்துல ஒரே ஒரு சின்ன விஷயத்தை மட்டும் சரி பண்ணிப் பாருங்க — உடனே படம் மேஜிக் மாதிரி அழகாகும்! ✨"
             ),
-            "english_terms": [{"term": "Mirror Check", "note": "கண்ணாடி / flip சோதனை"}, {"term": "Negative Space", "note": "இடைவெளி வடிவங்கள்"}, {"term": "Core Shadow", "note": "ஆழமான நிழல் கோடு"}],
+            "english_terms": [{"term": "Wrong vs Right", "note": "தப்பு vs சரி ஒப்பீடு"}, {"term": "Mirror Check", "note": "கண்ணாடியில பார்க்குறது"}, {"term": "Soft Shadow", "note": "மிருதுவான நிழல்"}],
             "plate_key": lesson.reference_plate_key or "shading_sphere",
-            "practical_example": "சரிசெய்யும் முறை: " + " | ".join(fixes[:3]),
-            "key_points": fixes[:3],
-            "common_mistakes": mistakes[:3],
-            "next_action": "உங்கள் பயிற்சியில் உள்ள ஒரு தவறைத் திருத்திவிட்டு Step 5-ல் இறுதிச் சமர்ப்பிப்புக்குச் செல்லுங்கள்.",
+            "practical_example": "மேஜிக் ட்ரிக் 🪞: உங்க படத்தை 2 அடி தூரம் தள்ளி வச்சுப் பாருங்க — எங்க கோணலா இருக்குன்னு உடனே தெரியும்!",
+            "key_points": [
+                "மெல்லிசா வரையுங்க — அப்போதான் ஈஸியா சரி பண்ணலாம்.",
+                "நிழல் (Shadow) கொஞ்சம் அடர் ஆக்கினா படம் 3D மாதிரி நிக்கும்!",
+                "நீங்க முதல்ல வரைஞ்சதை விட இப்போ 2 மடங்கு சூப்பரா வரும்! 💪",
+            ],
+            "common_mistakes": [
+                "தவறு: ஒரே இடத்துல ரப்பர் போட்டுப் பேப்பரைக் கிழிக்கிறது.",
+                "தவறு: நிழல் போடாம வெறும் outline மட்டும் விட்டுறது.",
+            ],
+            "next_action": "சரி பண்ணியாச்சா? அடுத்த Step 5-ல உங்க சூப்பர் ஸ்டார் படத்தைச் சமர்ப்பிக்கலாம்! 🌟",
             "requires_task": False,
         },
         {
             "step_order": 5,
-            "title": "இறுதிப் பயிற்சி சமர்ப்பிப்பு & மதிப்பீடு (Final Assignment Submission)",
+            "title": "உங்க சூப்பர் ஸ்டார் படம்! (Finish & Submit!)",
             "explanation_ta": (
-                f"வாழ்த்துகள்! இப்போது '{title}' பாடத்தின் இறுதிப் படிக்கு வந்துவிட்டீர்கள். "
-                f"கீழே உள்ள வீட்டுப்பாடத்தை (homework assignment) முழுமையாகச் செய்து சமர்ப்பியுங்கள்.\n\n"
-                f"Assignment: {hw.get('brief', f'Complete one clean finished study applying {title}.')}"
+                f"ஹூரே! 🎉 நீங்க '{title}' பாடத்தோட கடைசிப் படிக்கு வந்துட்டீங்க!\n\n"
+                "இப்போ உங்க அழகான படத்துல:\n"
+                "1️⃣ இருண்ட இடங்களைக் கொஞ்சம் அடர் ஆக்குங்க (Deep Shadow).\n"
+                "2️⃣ வெள்ளை ஒளிப் புள்ளியைப் பளபளன்னு விட்டுடுங்க (Highlight ✨).\n"
+                "3️⃣ கீழே ஒரு மூலையில **உங்க பெயரை** அழகா எழுதுங்க (Sign)!\n\n"
+                "இப்போ தெளிவான வெளிச்சத்துல போட்டோ எடுத்து கீழே Submit பண்ணுங்க! 🏆"
             ),
-            "english_terms": [{"term": "Finished Study", "note": "முழுமையான பயிற்சிப் படம்"}, {"term": "Critique", "note": "மதிப்பீடு & கருத்து"}, {"term": "Resubmission", "note": "திருத்தி மீண்டும் அனுப்புதல்"}],
+            "english_terms": [{"term": "Highlight", "note": "பளபளக்கும் வெள்ளைப் புள்ளி"}, {"term": "Signature", "note": "உங்க பெயர்"}, {"term": "Final Submit", "note": "இறுதிப் படச் சமர்ப்பிப்பு"}],
             "plate_key": lesson.demo_plate_key or "composition_thirds",
-            "practical_example": "நீங்கள் சமர்ப்பித்தவுடன் AI மதிப்பீடு உடனே தவறுகள், சரிசெய்யும் முறை மற்றும் மதிப்பெண் (score) தரும். தவறுகள் இருந்தால் திருத்தி மீண்டும் (resubmit) அனுப்பலாம் அல்லது Admin/Instructor manual review பெறலாம்.",
-            "key_points": hw.get("criteria", ["Accurate proportions", "Clear light and shadow", "Clean presentation"]),
-            "common_mistakes": [
-                "மங்கலான அல்லது இருட்டான போட்டோவைச் சமர்ப்பிப்பது.",
-                "சிறிய விளக்கக் குறிப்பு (reflection notes) இல்லாமல் வெறும் கோப்பை மட்டும் அனுப்புவது.",
+            "practical_example": "AI நண்பன் உங்க படத்தைப் பார்த்து, என்ன சூப்பர் + எதை இன்னும் அழகாக்கலாம்னு உடனே சொல்லுவான்! சரி பண்ணி மீண்டும் அனுப்பலாம்! 😊",
+            "key_points": [
+                "பளிச்சுன்னு வெளிச்சத்துல (Daylight) போட்டோ எடுங்க.",
+                "என்ன கத்துக்கிட்டீங்க, என்ன நல்லா வந்துச்சுன்னு 2 வரி எழுதுங்க.",
+                "70+ மார்க் வந்ததும் அடுத்த பாடம் தானா திறந்துடும்! 🚀",
             ],
-            "next_action": "உங்கள் இறுதிப் பயிற்சிப் படம் அல்லது ஆவணத்தை விளக்கத்துடன் Submit செய்யுங்கள். 70+ மதிப்பெண் அல்லது ஆசிரியர் ஒப்புதல் கிடைத்ததும் இந்தப் பாடம் முழுமையாகும்!",
+            "common_mistakes": [
+                "தவறு: இருட்டான மங்கலான போட்டோவை அனுப்புறது.",
+                "தவறு: குறிப்பு எதுவுமே எழுதாம வெறுமனே submit பண்றது.",
+            ],
+            "next_action": "போட்டோ + 2 வரி எழுதி Submit பண்ணுங்க — உங்க ஸ்டார் பேட்ஜ் காத்திருக்கு! ⭐",
             "requires_task": True,
-            "task_title": hw.get("title", f"Final Assignment: {title}"),
+            "task_title": f"இறுதிச் சமர்ப்பிப்பு: {title}",
             "task_prompt": (
-                f"உங்கள் இறுதி '{title}' பயிற்சியின் புகைப்படம்/screenshot அல்லது ஆவணத்தை (PDF/DOCX/TXT) பதிவேற்றி, "
-                "என்ன கருவிகள் பயன்படுத்தினீர்கள், என்ன சவாலாக இருந்தது, எது மேம்பட்டது என்பதைத் தமிழ் அல்லது ஆங்கிலத்தில் எழுதுங்கள்."
+                f"உங்க இறுதி '{title}' படத்தைப் பதிவேற்றி (photo/screenshot/PDF), "
+                "என்ன கத்துக்கிட்டீங்க (line, shape, shadow, practice, improve)ன்னு ஈஸியான 2–3 வரியில் எழுதுங்க! 😊"
             ),
             "task_type": "mixed",
             "expected_keywords": list(dict.fromkeys(keywords_core[:3] + ["shadow", "practice", "improve"])),
@@ -206,7 +233,10 @@ def _build_steps_for_lesson(lesson):
 
 
 class Command(BaseCommand):
-    help = "Non-destructively upgrades all existing courses and lessons with Tamil video guidance and step-by-step interactive LessonSteps."
+    help = "Non-destructively upgrades all existing courses and lessons with Tamil video guidance and kid-friendly step-by-step LessonSteps."
+
+    def add_arguments(self, parser):
+        parser.add_argument("--refresh-copy", action="store_true", help="Refresh existing step text to ultra-simple kid-friendly Tamil without losing progress or submissions.")
 
     def handle(self, *args, **options):
         self.stdout.write("Upgrading existing ARTVERSE courses & lessons into Step-by-Step Interactive LMS...")
@@ -256,13 +286,23 @@ class Command(BaseCommand):
                 l.save()
                 l_updated += 1
 
-            # Idempotently populate 5 interactive LessonSteps only if lesson has none yet
+            # Idempotently populate 5 interactive LessonSteps, OR refresh copy non-destructively!
             if l.steps.count() == 0:
                 step_defs = _build_steps_for_lesson(l)
                 models.LessonStep.objects.bulk_create([
                     models.LessonStep(lesson=l, **sd) for sd in step_defs
                 ])
                 steps_created += len(step_defs)
+            elif options.get("refresh_copy"):
+                step_defs = _build_steps_for_lesson(l)
+                existing_map = {s.step_order: s for s in l.steps.all()}
+                for sd in step_defs:
+                    ex = existing_map.get(sd["step_order"])
+                    if ex:
+                        for k, v in sd.items():
+                            setattr(ex, k, v)
+                        ex.save()
+                        steps_created += 1
 
         self.stdout.write(self.style.SUCCESS(
             f"LMS Upgrade Complete! Courses updated={c_updated}/{courses.count()}, "

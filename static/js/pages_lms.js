@@ -368,10 +368,16 @@ AV.pages.lesson = async function (el, lessonId, initialStepIdx = null) {
                 </span>
               </div>
 
-              <!-- Visual Reference Image / Plate -->
-              <div class="plate-frame mb-3" style="max-height:360px;">
-                <img src="${st.image_url || `/plates/${AV.esc(st.plate_key)}.svg?v=3`}" alt="${AV.esc(st.title)}" style="object-fit:contain;" />
-              </div>
+              <!-- LIVE ANIMATED MOTION VIDEO FOR THIS STEP! -->
+              <div id="step-motion-player" class="mb-3"></div>
+
+              <!-- Visual Reference Image / Plate (Collapsible quick reference) -->
+              <details class="mb-3">
+                <summary class="tiny muted" style="cursor:pointer;font-weight:600;margin-bottom:8px;">📎 Static Reference Sheet (பார்க்கக் கிளிக் செய்க)</summary>
+                <div class="plate-frame" style="max-height:320px;">
+                  <img src="${st.image_url || `/plates/${AV.esc(st.plate_key)}.svg?v=3`}" alt="${AV.esc(st.title)}" style="object-fit:contain;" />
+                </div>
+              </details>
 
               <!-- Detailed Explanation in Simple Tamil -->
               <div class="mb-3">
@@ -501,6 +507,17 @@ AV.pages.lesson = async function (el, lessonId, initialStepIdx = null) {
         </div>
       </div>
     `;
+
+    // Mount live animated Motion Video Player for the active step!
+    if (st && AV.motion && typeof AV.motion.mount === "function") {
+      AV.motion.mount("step-motion-player", {
+        plateKey: st.plate_key,
+        stepOrder: st.step_order,
+        lessonTitle: l.title,
+        stepTitle: st.title,
+        narrationText: `${st.title}. ${st.explanation_ta} ${st.next_action || ""}`,
+      });
+    }
 
     // Bind Step Pills
     document.getElementById("step-stepper").querySelectorAll(".step-pill").forEach((btn) => {
