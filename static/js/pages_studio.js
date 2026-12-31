@@ -89,7 +89,7 @@ AV.pages.challenges = async function (el) {
   const renderCard = (c) => `
     <div class="card flex-col justify-between">
       <div>
-        <div class="plate-frame mb-2"><img src="/plates/${AV.esc(c.plate_key)}.svg" alt="${AV.esc(c.title)}"/></div>
+        <div class="plate-frame mb-2"><img src="/plates/${AV.esc(c.plate_key)}.svg?v=3" alt="${AV.esc(c.title)}"/></div>
         <div class="flex justify-between items-center gap-1 wrap">
           <span class="badge ${c.is_featured_now ? "badge-solid" : ""}">${c.is_featured_now ? (c.challenge_type === "daily" ? "Today's Featured" : "This Week") : c.challenge_type}</span>
           <span class="badge ${c.completed ? "badge-ok" : "badge-outline"}">${c.completed ? "Completed" : `${c.estimated_minutes} min`}</span>

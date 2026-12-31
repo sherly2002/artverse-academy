@@ -89,7 +89,7 @@ AV.pages.materials = async function (el) {
     const items = (res.materials || []).filter((m) => (cat === "all" || m.category === cat) && (!q || m.name.toLowerCase().includes(q) || m.description.toLowerCase().includes(q)));
     document.getElementById("mat-grid").innerHTML = items.map((m) => `
       <div class="card">
-        <div class="plate-frame mb-2"><img src="/plates/${AV.esc(m.plate_key)}.svg" alt="${AV.esc(m.name)}"/></div>
+        <div class="plate-frame mb-2"><img src="/plates/${AV.esc(m.plate_key)}.svg?v=3" alt="${AV.esc(m.name)}"/></div>
         <span class="badge">${AV.esc(m.category)}</span>
         <h3 class="mt-2">${AV.esc(m.name)}</h3>
         <p class="small muted mt-1">${AV.esc(m.description)}</p>
@@ -129,7 +129,7 @@ AV.pages.history = async function (el) {
     const items = (res.entries || []).filter((h) => (t === "all" || h.entry_type === t) && (!q || h.title.toLowerCase().includes(q) || h.summary.toLowerCase().includes(q)));
     document.getElementById("hist-grid").innerHTML = items.map((h) => `
       <div class="card">
-        <div class="plate-frame mb-2"><img src="/plates/${AV.esc(h.plate_key)}.svg" alt="${AV.esc(h.title)}"/></div>
+        <div class="plate-frame mb-2"><img src="/plates/${AV.esc(h.plate_key)}.svg?v=3" alt="${AV.esc(h.title)}"/></div>
         <div class="flex justify-between items-center gap-1"><span class="badge">${AV.esc(h.entry_type)}</span><span class="tiny muted">${AV.esc(h.period)}</span></div>
         <h3 class="mt-2">${AV.esc(h.title)}</h3>
         <div class="tiny muted">${AV.esc(h.region)}</div>

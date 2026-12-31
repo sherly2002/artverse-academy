@@ -48,9 +48,9 @@ AV.pages.landing = async function (el) {
         </div>
       </div>
       <div class="grid grid-2" style="gap:14px;">
-        <div class="plate-frame" style="grid-column:span 2;"><img src="/plates/loomis_head.svg" alt="Loomis portrait construction"/></div>
-        <div class="plate-frame"><img src="/plates/shading_sphere.svg" alt="Sphere light and shadow"/></div>
-        <div class="plate-frame"><img src="/plates/perspective_grid.svg" alt="Two-point perspective"/></div>
+        <div class="plate-frame" style="grid-column:span 2;"><img src="/plates/loomis_head.svg?v=3" alt="Loomis portrait construction"/></div>
+        <div class="plate-frame"><img src="/plates/shading_sphere.svg?v=3" alt="Sphere light and shadow"/></div>
+        <div class="plate-frame"><img src="/plates/perspective_grid.svg?v=3" alt="Two-point perspective"/></div>
       </div>
     </section>
 
@@ -65,7 +65,7 @@ AV.pages.landing = async function (el) {
       <div class="grid grid-3">
         ${(stats.featured_courses || []).map((c) => `
           <div class="card card-hover" onclick="AV.navigate('/course/${AV.esc(c.slug)}')">
-            <div class="plate-frame mb-2"><img src="/plates/${AV.esc(c.plate_key)}.svg" alt="${AV.esc(c.title)}"/></div>
+            <div class="plate-frame mb-2"><img src="/plates/${AV.esc(c.plate_key)}.svg?v=3" alt="${AV.esc(c.title)}"/></div>
             <div class="eyebrow">${AV.esc(c.course_type)} · ${c.lesson_count} Lessons</div>
             <h3 class="mt-1">${AV.esc(c.title)}</h3>
             <p class="small muted mt-1">${AV.esc(c.subtitle)}</p>
@@ -106,7 +106,7 @@ AV.pages.login = function (el) {
           <div class="brand-text"><strong>ARTVERSE</strong><span style="color:#9e9b95;">The Ultimate Art Academy</span></div>
         </div>
         <div>
-          <div class="plate-frame" style="margin-bottom:24px;border-color:#333;"><img src="/plates/shading_sphere.svg?v=2" alt="Academy plate"/></div>
+          <div class="plate-frame" style="margin-bottom:24px;border-color:#333;"><img src="/plates/shading_sphere.svg?v=3" alt="Academy plate"/></div>
           <h2 style="color:#f4f2ec;font-size:28px;">Discipline turns observation into mastery.</h2>
           <p style="color:#a8a59e;margin-top:10px;">Every percentage, streak, and assessment inside your studio is calculated strictly from your real completed work.</p>
         </div>
@@ -167,7 +167,7 @@ AV.pages.register = async function (el) {
           <div class="brand-text"><strong>ARTVERSE</strong><span style="color:#9e9b95;">The Ultimate Art Academy</span></div>
         </div>
         <div>
-          <div class="plate-frame" style="margin-bottom:24px;border-color:#333;"><img src="/plates/loomis_head.svg" alt="Loomis plate"/></div>
+          <div class="plate-frame" style="margin-bottom:24px;border-color:#333;"><img src="/plates/loomis_head.svg?v=3" alt="Loomis plate"/></div>
           <h2 style="color:#f4f2ec;font-size:28px;">Start from zero. Grow to mastery.</h2>
           <p style="color:#a8a59e;margin-top:10px;">Your new account begins honestly at Level 1 with 0% progress, automatically anchored to Complete Art Fundamentals plus any mediums you select.</p>
         </div>
@@ -410,7 +410,7 @@ AV.pages.mediums = async function (el) {
     document.getElementById("med-grid").innerHTML = filtered.map((m) => `
       <div class="card card-hover flex-col justify-between" onclick="AV.navigate('/course/${AV.esc(m.course_slug)}')">
         <div>
-          <div class="plate-frame mb-2"><img src="/plates/${AV.esc(m.plate_key)}.svg" alt="${AV.esc(m.name)}"/></div>
+          <div class="plate-frame mb-2"><img src="/plates/${AV.esc(m.plate_key)}.svg?v=3" alt="${AV.esc(m.name)}"/></div>
           <div class="flex justify-between items-center gap-1">
             <span class="badge">${AV.esc(m.category_name)}</span>
             ${m.is_custom ? `<span class="badge badge-solid">Added</span>` : ""}
@@ -560,7 +560,7 @@ AV.pages.courseDetail = async function (el, slug) {
             : `<button class="btn btn-primary" onclick="AV.navigate('/register')">Sign Up to Study</button>`}
         </div>
       </div>
-      <div class="plate-frame"><img src="/plates/${AV.esc(course.plate_key)}.svg" alt="${AV.esc(course.title)}"/></div>
+      <div class="plate-frame"><img src="/plates/${AV.esc(course.plate_key)}.svg?v=3" alt="${AV.esc(course.title)}"/></div>
     </div>
 
     ${(course.outcomes || []).length ? `
@@ -653,11 +653,11 @@ AV.pages.lesson = async function (el, lessonId) {
           <div class="grid grid-2 gap-3 mt-3">
             <div>
               <div class="tiny muted mb-1" style="font-weight:600;text-transform:uppercase;">Visual Reference</div>
-              <div class="plate-frame"><img src="${l.reference_image_url || `/plates/${AV.esc(l.reference_plate_key)}.svg`}" alt="Reference plate"/></div>
+              <div class="plate-frame"><img src="${l.reference_image_url || `/plates/${AV.esc(l.reference_plate_key)}.svg?v=3`}" alt="Reference plate"/></div>
             </div>
             <div>
               <div class="tiny muted mb-1" style="font-weight:600;text-transform:uppercase;">Demonstration Visual</div>
-              <div class="plate-frame"><img src="${l.demo_image_url || `/plates/${AV.esc(l.demo_plate_key)}.svg`}" alt="Demonstration plate"/></div>
+              <div class="plate-frame"><img src="${l.demo_image_url || `/plates/${AV.esc(l.demo_plate_key)}.svg?v=3`}" alt="Demonstration plate"/></div>
             </div>
           </div>
           ${l.demo_video_url ? `<div class="mt-2"><a class="btn btn-sm" href="${AV.esc(l.demo_video_url)}" target="_blank" rel="noopener">Open Demonstration Video ↗</a></div>` : ""}

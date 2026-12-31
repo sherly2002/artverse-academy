@@ -152,7 +152,7 @@ AV.pages.courseDetail = async function (el, slug) {
             : `<button class="btn btn-primary" onclick="AV.navigate('/register')">Sign Up to Study</button>`}
         </div>
       </div>
-      <div class="plate-frame"><img src="/plates/${AV.esc(course.plate_key)}.svg" alt="${AV.esc(course.title)}"/></div>
+      <div class="plate-frame"><img src="/plates/${AV.esc(course.plate_key)}.svg?v=3" alt="${AV.esc(course.title)}"/></div>
     </div>
 
     ${AV.renderVideoSection(course.tamil_video, null, course.id)}
@@ -370,7 +370,7 @@ AV.pages.lesson = async function (el, lessonId, initialStepIdx = null) {
 
               <!-- Visual Reference Image / Plate -->
               <div class="plate-frame mb-3" style="max-height:360px;">
-                <img src="${st.image_url || `/plates/${AV.esc(st.plate_key)}.svg`}" alt="${AV.esc(st.title)}" style="object-fit:contain;" />
+                <img src="${st.image_url || `/plates/${AV.esc(st.plate_key)}.svg?v=3`}" alt="${AV.esc(st.title)}" style="object-fit:contain;" />
               </div>
 
               <!-- Detailed Explanation in Simple Tamil -->
